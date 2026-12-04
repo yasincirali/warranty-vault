@@ -32,3 +32,6 @@ Yalnız yasin'in yapabileceği adımlar. Sıra önemlidir.
    dahili gruba kendini ekle.
 
 Supabase ilk TF build'i için **gerekmez**: uygulama yerel-öncelikli, sunucusuz çalışır.
+
+## HeyGen MCP girişi (2026-12-04)
+- Bu repoda Claude Code açıkken `/mcp` → heygen → giriş yap (OAuth, token yerelde kalır). Yalnız avatar/ses işi için gerekir; HeyGen'e gerçek kullanıcı verisi gönderilmez.
