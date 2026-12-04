@@ -84,6 +84,31 @@ anahtarları. Actions loglarına secret basılmaz.
 **i18n.** Kullanıcıya görünen her metin iki .arb'da; ekranda ham literal yok.
 Para `fmtMoney`, tarih `fmtDate` (`lib/core/format.dart`), ülke yerel ayarına göre.
 
+## Video ve görsel üretimi (yasin 2026-12-04: "tüm mobil uygulamalar için görsel ve video")
+
+Araçlar sandık ile aynı kurulumdur. Skill'lerin kendi paleti/teması **alınmaz**: videoda ve
+görselde Rafım'ın kendi kimliği (C2 yönü: kâğıt zemin, mürekkep siyahı, tek renk süre turuncusu) geçer; skill'lerden yalnız hareket (motion) kuralları alınır.
+
+| İş | Skill / araç |
+|---|---|
+| Genel video, mağaza önizlemesi, özellik duyurusu, Reel/Short | `remotion-motion-graphics` (Remotion) |
+| Anlatımlı launch videosu | `brag` → Hyperframes (`hyperframes`, `hyperframes-cli`, `media-use`, `slideshow` …) |
+| Avatar / yapay ses | `heygen` MCP (`.mcp.json`, OAuth: yasin `/mcp` → heygen → giriş) |
+| Poster / statik görsel kompozisyon | `canvas-design` |
+| Reklam metni ve varyasyonları | `ad-creative` |
+
+- **ffmpeg:** PATH'te yok. Hyperframes tam sürüm ffmpeg ister; Remotion'un compositor ffmpeg'i
+  kısıtlı build'dir, yetmez. Video klasöründeki `ffmpeg-static`'i render komutunda PATH'e ekle:
+  `export PATH="$(dirname "$(node -p "require('ffmpeg-static')")"):$PATH"`.
+- Remotion ve ffmpeg-static uygulamanın bağımlılıklarına **eklenmez**; yalnız video klasöründe durur.
+- **⚠️ HeyGen'e gönderilen her şey dışarı çıkar.** Gerçek kullanıcı verisi, hesap ekranı, ham kayıt
+  gönderme; demo verisiyle çalış.
+- Seslendirme: Kokoro'da Türkçe yok. Gerekirse sandikapp `store_listing/preview_video/scripts/seslendir_ema.py` (EMA Lightning, yerel GPU) bu repoya uyarlanır; henüz kurulmadı.
+- Hyperframes skill'leri `heygen-com/hyperframes` deposundan (Apache 2.0) `.claude/skills/` altına
+  kopyalandı (2026-12-04, commit ca03407); güncellemek için aynı klasörleri yeniden kopyala.
+  `brag`, `canvas-design`, `ad-creative`, `remotion-motion-graphics` sandikapp'te; bulut kurulum
+  betiği hepsini her thread'de `~/.claude/skills`'e koyar.
+
 ## Doğrulama
 
 ```bash
