@@ -99,7 +99,8 @@ görselde Rafım'ın kendi kimliği (C2 yönü: kâğıt zemin, mürekkep siyah�
 
 - **ffmpeg:** PATH'te yok. Hyperframes tam sürüm ffmpeg ister; Remotion'un compositor ffmpeg'i
   kısıtlı build'dir, yetmez. Video klasöründeki `ffmpeg-static`'i render komutunda PATH'e ekle:
-  `export PATH="$(dirname "$(node -p "require('ffmpeg-static')")"):$PATH"`.
+  `export PATH="$(npm run -s ffmpeg-path):$PATH"` (video klasöründe).
+- Video projesi: `store_listing/preview_video/` (`npm ci`; README orada).
 - Remotion ve ffmpeg-static uygulamanın bağımlılıklarına **eklenmez**; yalnız video klasöründe durur.
 - **⚠️ HeyGen'e gönderilen her şey dışarı çıkar.** Gerçek kullanıcı verisi, hesap ekranı, ham kayıt
   gönderme; demo verisiyle çalış.
